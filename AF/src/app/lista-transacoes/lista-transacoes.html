@@ -1,0 +1,84 @@
+<section class="card-dashboard" aria-labelledby="saldo-heading">
+    <h2 id="saldo-heading" class="titulo-principal">💰 Saldo Atual</h2>
+    
+    @if (estaCarregando()) {
+        <p aria-live="polite">Calculando saldo...</p>
+    } @else if (erroAoCarregar()) {
+         <p class="mensagem-erro" role="alert">Erro: {{ erroAoCarregar() }}</p>
+    } @else {
+        <p 
+            class="valor-saldo"
+            [class.positivo]="saldoTotal() >= 0"
+            [class.negativo]="saldoTotal() < 0"
+            aria-live="polite"
+        >
+            {{ saldoTotal() | currency: 'BRL' }}
+        </p>
+    }
+    
+    <button (click)="carregarTransacoes()" [disabled]="estaCarregando()">
+        Recarregar Dados
+    </button>
+</section>
+
+<section class="secao-lista" aria-labelledby="historico-heading">
+    <h2 id="historico-heading">Histórico de Movimentações</h2>
+    
+    @if (erroAoCarregar()) {
+        <div class="caixa-erro" role="alert">
+            <p>Não foi possível carregar o histórico: {{ erroAoCarregar() }}</p>
+        </div>
+    }
+
+    <div class="controles-filtro" role="search">
+        <label for="filtro-tipo">Filtrar por Tipo:</label>
+        <select id="filtro-tipo" [ngModel]="tipoSelecionado()" (ngModelChange)="atualizarFiltro($event)">
+            <option value="">Todos</option>
+            <option value="income">Receitas</option>
+            <option value="expense">Despesas</option>
+        </select>
+    </div>
+
+    <div class="container-tabela">
+        <table role="table" aria-describedby="historico-heading">
+            <thead>
+                <tr role="row">
+                    <th role="columnheader" class="col-tipo">Tipo</th>
+                    <th role="columnheader">Descrição</th>
+                    <th role="columnheader">Categoria</th>
+                    <th role="columnheader">Data</th>
+                    <th role="columnheader" class="col-valor">Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (transacoesFiltradas().length === 0) {
+                    <tr role="row" class="sem-dados">
+                        <td colspan="5">Nenhuma transação encontrada.</td>
+                    </tr>
+                } @else {
+                    @for (t of transacoesFiltradas(); track t._id) {
+                        <tr 
+                            role="row"
+                            [class]="obterClasseCategoria(t)"
+                            aria-label="Transação de {{ t.categoria }}"
+                        >
+                            <td role="cell" data-label="Tipo" class="col-tipo">
+                                {{ t.tipo === 'income' ? '⬆️' : '⬇️' }}
+                            </td>
+                            <td role="cell" data-label="Descrição">{{ t.descricao }}</td>
+                            <td role="cell" data-label="Categoria">{{ t.categoria }}</td>
+                            <td role="cell" data-label="Data">{{ t.data | date: 'shortDate' }}</td>
+                            <td role="cell" data-label="Valor" class="col-valor">
+                                <span 
+                                    [style.color]="t.tipo === 'income' ? '#28a745' : '#dc3545'"
+                                >
+                                    {{ t.valor | currency: 'BRL' }}
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

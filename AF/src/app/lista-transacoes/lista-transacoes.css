@@ -1,0 +1,58 @@
+.card-dashboard {
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+.titulo-principal { margin-top: 0; }
+.valor-saldo {
+    font-size: 2.5em;
+    font-weight: bold;
+}
+.positivo { color: #28a745; } /* Verde para Saldo Positivo */
+.negativo { color: #dc3545; } /* Vermelho para Saldo Negativo */
+
+/* --- Histórico (Lista) --- */
+.secao-lista {
+    margin-top: 40px;
+}
+.caixa-erro {
+    border: 1px solid #dc3545;
+    padding: 15px;
+    color: #dc3545;
+    background-color: #ffe0e0;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+.controles-filtro {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.container-tabela {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+th, td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+th {
+    background-color: #f7f7f7;
+    font-weight: bold;
+}
+.col-valor { text-align: right; width: 150px; }
+.col-tipo { width: 70px; text-align: center; }
+.sem-dados td { text-align: center; padding: 40px; font-style: italic; color: #777; }
+
+/* Exemplo de Cores por Categoria para diferenciação visual */
+.categoria-salario { background-color: #e6ffe6; } 
+.categoria-aluguel { background-color: #fff0e6; } 
+.categoria-alimentacao { background-color: #f3e6ff; }

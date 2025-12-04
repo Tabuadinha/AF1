@@ -1,0 +1,51 @@
+<section class="card-formulario" aria-labelledby="form-heading">
+    <h2 id="form-heading">➕ Registrar Nova Movimentação</h2>
+    
+    <form [formGroup]="formTransacao" (ngSubmit)="onSubmit()">
+        
+        <div class="grupo-form">
+            <label for="tipo">Tipo:</label>
+            <select id="tipo" formControlName="tipo" required aria-required="true">
+                <option value="" disabled>Selecione o tipo</option>
+                <option value="income">Receita (Entrada)</option>
+                <option value="expense">Despesa (Saída)</option>
+            </select>
+            @if (formTransacao.controls.tipo.invalid && (formTransacao.controls.tipo.dirty || formTransacao.controls.tipo.touched)) {
+                <p class="erro" role="alert">O tipo é obrigatório.</p>
+            }
+        </div>
+
+        <div class="grupo-form">
+            <label for="descricao">Descrição:</label>
+            <input id="descricao" type="text" formControlName="descricao" required minlength="3" aria-required="true">
+            @if (formTransacao.controls.descricao.invalid && (formTransacao.controls.descricao.dirty || formTransacao.controls.descricao.touched)) {
+                <p class="erro" role="alert">Descrição é obrigatória (mínimo 3 caracteres).</p>
+            }
+        </div>
+
+        <div class="grupo-form">
+            <label for="categoria">Categoria:</label>
+            <input id="categoria" type="text" formControlName="categoria" required aria-required="true">
+            @if (formTransacao.controls.categoria.invalid && (formTransacao.controls.categoria.dirty || formTransacao.controls.categoria.touched)) {
+                <p class="erro" role="alert">A categoria é obrigatória.</p>
+            }
+        </div>
+
+        <div class="grupo-form">
+            <label for="valor">Valor (R$):</label>
+            <input id="valor" type="number" formControlName="valor" required min="0.01" aria-required="true">
+            @if (formTransacao.controls.valor.invalid && (formTransacao.controls.valor.dirty || formTransacao.controls.valor.touched)) {
+                <p class="erro" role="alert">O valor deve ser positivo e obrigatório.</p>
+            }
+        </div>
+
+        <button type="submit" [disabled]="formTransacao.invalid || estaSalvando()">
+            {{ estaSalvando() ? 'Salvando...' : 'Registrar Transação' }}
+        </button>
+
+        @if (erroAoSalvar()) {
+            <p class="erro-global" role="alert">{{ erroAoSalvar() }}</p>
+        }
+        
+    </form>
+</section>
